@@ -48,8 +48,8 @@ class TriangulationFourSatellites(Scene):
 		subtitle = Text("4th satellite resolves receiver clock bias", font_size=28, color=YELLOW)
 		subtitle.next_to(title, direction=DOWN, buff=0.25)
 
-		self.play(FadeIn(title, shift=(0, 0.25, 0)))
-		self.play(FadeIn(subtitle, shift=(0, 0.25, 0)))
+		self.play(FadeIn(title))
+		self.play(FadeIn(subtitle))
 		self.wait(0.8)
 
 		self.play(LaggedStart(FadeOut(title), FadeOut(subtitle), lag_ratio=0.2))
@@ -84,11 +84,11 @@ class TriangulationFourSatellites(Scene):
 		y_axis = Line(start=(0, -3.6, 0), end=(0, 3.6, 0), stroke_opacity=0.25)
 		basemap.add(x_axis, y_axis)
 
-		self.play(FadeIn(basemap, shift=(0, 0.1, 0)))
-		self.play(LaggedStart(*[FadeIn(mob, shift=(0, 0.2, 0)) for mob in satellites_group], lag_ratio=0.15))
-		self.play(LaggedStart(*[FadeIn(mob, shift=(0, 0.05, 0)) for mob in satellite_labels], lag_ratio=0.10))
-		self.play(FadeIn(receiver_dot, shift=(0, -0.2, 0)))
-		self.play(FadeIn(receiver_label, shift=(0, -0.05, 0)))
+		self.play(FadeIn(basemap))
+		self.play(LaggedStart(*[FadeIn(mob) for mob in satellites_group], lag_ratio=0.15))
+		self.play(LaggedStart(*[FadeIn(mob) for mob in satellite_labels], lag_ratio=0.10))
+		self.play(FadeIn(receiver_dot))
+		self.play(FadeIn(receiver_label))
 
 		# Compute true geometric ranges (2D) and pseudoranges with a shared clock bias
 		true_ranges: List[float] = [
@@ -102,7 +102,7 @@ class TriangulationFourSatellites(Scene):
 		# Explanatory text
 		expl1 = Text("Measured distances = true + receiver clock bias", font_size=28)
 		expl1.to_edge(UP)
-		self.play(FadeIn(expl1, shift=(0, 0.2, 0)))
+		self.play(FadeIn(expl1))
 
 		# Draw pseudorange circles that are too large due to bias
 		# We'll connect each satellite to its circle center with a faint line for clarity
@@ -115,13 +115,13 @@ class TriangulationFourSatellites(Scene):
 			circ.move_to((sat_pos[0], sat_pos[1], 0))
 			initial_circles.add(circ)
 
-		self.play(FadeIn(center_spokes, shift=(0, 0.05, 0)))
+		self.play(FadeIn(center_spokes))
 		self.play(LaggedStart(*[FadeIn(c) for c in initial_circles], lag_ratio=0.08))
 		self.wait(0.8)
 
 		expl2 = Text("With 3 sats + bias, circles rarely meet at a single point", font_size=26)
 		expl2.next_to(expl1, direction=DOWN, buff=0.2)
-		self.play(FadeIn(expl2, shift=(0, 0.1, 0)))
+		self.play(FadeIn(expl2))
 		self.wait(0.6)
 
 		# Highlight that the current circles do not intersect exactly at the receiver
@@ -135,7 +135,7 @@ class TriangulationFourSatellites(Scene):
 		# Introduce bias variable and show that tuning it shrinks all circles equally
 		expl3 = Text("Add 4th satellite to solve for receiver clock bias", font_size=26, color=YELLOW)
 		expl3.next_to(expl2, direction=DOWN, buff=0.15)
-		self.play(FadeIn(expl3, shift=(0, 0.1, 0)))
+		self.play(FadeIn(expl3))
 
 		# Animate correcting the bias: circles' radii tracked as (pseudorange - bias_tracker)
 		bias_tracker = ValueTracker(0.0)
@@ -154,7 +154,7 @@ class TriangulationFourSatellites(Scene):
 
 		# Replace initial circles with animated ones
 		self.play(*[FadeOut(c) for c in initial_circles])
-		self.play(LaggedStart(*[FadeIn(c) for c in animated_circles], lag_ratio=0.08))
+		self.add(animated_circles)
 
 		# Animate bias correction to the true bias value so circles intersect at the receiver
 		self.play(bias_tracker.animate.set_value(clock_bias_distance), run_time=2.6)
@@ -165,7 +165,7 @@ class TriangulationFourSatellites(Scene):
 			Line(start=(receiver_position[0] - 0.02, receiver_position[1] - 0.22, 0), end=(receiver_position[0] + 0.30, receiver_position[1] + 0.24, 0), color=GREEN, stroke_width=6),
 		)
 		self.play(FadeOut(not_intersection_cross))
-		self.play(FadeIn(checkmark, shift=(0.05, 0.05, 0)))
+		self.play(FadeIn(checkmark))
 		self.wait(1.2)
 
 		# Display a compact equation summary at the end
@@ -176,7 +176,7 @@ class TriangulationFourSatellites(Scene):
 		summary_group = VGroup(summary, summary2).arrange(direction=RIGHT, buff=0.15)
 		summary_group.to_edge(DOWN)
 
-		self.play(FadeIn(summary_group, shift=(0, -0.2, 0)))
+		self.play(FadeIn(summary_group))
 		self.wait(1.4)
 
 		# Outro: fade non-essential elements
